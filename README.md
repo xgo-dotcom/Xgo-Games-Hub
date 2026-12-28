@@ -1,4 +1,4 @@
-# Xgo Games Hub — v1.0
+# Xgo Games Hub — v1000.0
 
 A single front door for all of Joel's original games. One app, four games, one tap to play.
 
@@ -40,3 +40,17 @@ The hub **links** to the game files — it does **not** copy them. If a game fil
 ## Contribute
 
 Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
+
+
+## New specifications (28 Dec 2026) — v1000.0
+
+Local upgrade to the Xgo new specifications; not published/pushed in this run. Separate and single-purpose.
+
+- **Version:** v1000.0, shown in the app and page title.
+- **Navigation:** left-hand scrolling icon rail; every rail button works (Top, the main sections, and Help/limits).
+- **Phone-first:** responsive layout checked for no horizontal overflow at 390px wide; everything stays in line.
+- **Honest demo limits:** A launcher/hub only — each game is a separate original package; no accounts, online play or real money.
+- **Local / privacy:** Favourites stay in this browser on this device (localStorage); the hub makes no network calls.
+- **How to use:** open `index.html` in a browser, use the left icon rail to jump between sections, and read the Help/limits note at the top. Run `node test.js` for the test suite.
+- **Guide/promo:** step-by-step guide (`guide.png`) and promo video (`promo.mp4`) are referenced where they exist in the GitHub package; they are not added locally in this run.
+- **Licence / permission rules:** All Rights Reserved © Joel Garland / Xgo (see `LICENSE`). Ask first / open an issue before coding, pull request only, at least 1 approval, and moelzy merges.

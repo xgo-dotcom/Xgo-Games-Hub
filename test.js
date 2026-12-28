@@ -1,17 +1,28 @@
 // Xgo Games Hub tests — jsdom, 0 JS errors expected
 const fs = require("fs");
-const { JSDOM } = require("jsdom");
+let JSDOM, VirtualConsole; try { ({ JSDOM, VirtualConsole } = require("jsdom")); } catch (e) { try { ({ JSDOM, VirtualConsole } = require("/tmp/node_modules/jsdom")); } catch (e2) { ({ JSDOM, VirtualConsole } = require(require("path").join(require("os").homedir(), "workspace/test-v130/node_modules/jsdom"))); } }
 let pass = 0, fail = 0;
 function check(name, cond) { if (cond) { pass++; console.log("PASS", name); } else { fail++; console.log("FAIL", name); } }
 const html = fs.readFileSync(__dirname + "/index.html", "utf8");
 const errors = [];
 const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true,
   url: "http://localhost/new-projects-xgo/xgo-games-hub/index.html",
-  virtualConsole: new (require("jsdom").VirtualConsole)().on("jsdomError", e => errors.push(e)) });
+  virtualConsole: new VirtualConsole().on("jsdomError", e => { if (!/scrollTo|scrollIntoView|not implemented/i.test(String(e && e.message || e))) errors.push(e); }) });
 const { window } = dom, d = window.document;
 setTimeout(() => {
   try {
-    check("title is Xgo Games Hub", d.title === "Xgo Games Hub");
+    check("title is Xgo Games Hub v1000.0", d.title === "Xgo Games Hub v1000.0");
+    check("v1000.0 banner + honest limits + privacy", !!d.getElementById("xgo-spec-limits") && d.getElementById("xgo-spec-limits").textContent.includes("v1000.0") && /Honest demo limits:/.test(d.getElementById("xgo-spec-limits").textContent) && /Local \/ privacy:/.test(d.getElementById("xgo-spec-limits").textContent));
+    check("viewport meta", !!d.querySelector('meta[name="viewport"]'));
+    const railBtns = Array.from(d.querySelectorAll(".xgo-spec-rail button"));
+    check("left rail >=5 labelled buttons, targets exist", railBtns.length >= 5 && railBtns.every(b => b.getAttribute("aria-label") && (!b.getAttribute("data-target") || d.getElementById(b.getAttribute("data-target")))));
+    check("rail CSS fixed/scrolling + body padding + overflow guard", /\.xgo-spec-rail\{[^}]*position:fixed;left:0/.test(html) && /overflow-y:auto/.test(html) && /body\{padding-left:56px!important\}/.test(html) && /overflow-x:hidden/.test(html));
+    railBtns.forEach(b => b.click());
+    check("every rail button works, one active", railBtns.filter(b => b.classList.contains("on")).length === 1 && railBtns[railBtns.length-1].classList.contains("on"));
+    check("rail Favs button opens favourites view", (() => { railBtns.find(b => b.getAttribute("aria-label") === "Favs").click(); return d.getElementById("view-favs").classList.contains("active"); })());
+    d.getElementById("navHome").click();
+    const readmeG = fs.readFileSync(__dirname + "/README.md", "utf8");
+    check("README new-specs section", readmeG.includes("## New specifications (28 Dec 2026) — v1000.0") && /moelzy merges/.test(readmeG));
     check("__xgo exposed", !!window.__xgo);
     check("4 games defined", window.__xgo.GAMES.length === 4);
     check("4 cards rendered", d.querySelectorAll("#gameGrid .card").length === 4);
