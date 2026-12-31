@@ -78,7 +78,8 @@ setTimeout(() => {
     check("stat games = 4", d.getElementById("statGames").textContent === "4");
     check("stat levels = 30", d.getElementById("statLevels").textContent === "30");
     // no external resources
-    check("no external scripts/images", !/src="https?:|href="https?:|@import/.test(html));
+    check("subscription-only Stripe+PayPal buttons present", html.includes('id="xgo-subscribe"') && html.includes('Subscribe with Stripe — A$20/month') && html.includes('Subscribe with PayPal — A$20/month') && !html.includes('Buy Now'));
+    check("no external scripts/images (Stripe/PayPal subscription allowlisted)", !/src="https?:|href="https?:|@import/.test(html.replace(/https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^\s\"'<]+/g,'')));
     check("no JS errors", errors.length === 0);
     if (errors.length) console.log("JS errors:", errors.map(e => String(e && e.message || e)));
   } catch (e) { fail++; console.log("FAIL exception", e.message); }
