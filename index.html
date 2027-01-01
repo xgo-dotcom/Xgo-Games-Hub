@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<!-- © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
+<!-- © 2026–2027 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
 <html lang="en-AU" dir="ltr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23070d18%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2726%27%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-width%3D%273%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27bold%27%20fill%3D%27%23facc15%27%20text-anchor%3D%27middle%27%3EX%3C/text%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- xgo content security policy standard (1 Jan 2027): only this package's own files may load or receive form data; no plugins, no third-party scripts, base URL pinned. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23070d18%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2726%27%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-width%3D%273%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27bold%27%20fill%3D%27%23facc15%27%20text-anchor%3D%27middle%27%3EX%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Xgo Games Hub v1000.0</title>
-<meta name="description" content="Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits. Ask-first, permission-only on GitHub; only moelzy merges.">
+<meta name="description" content="Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits.">
 <meta property="og:title" content="Xgo Games Hub v1000.0">
+<meta property="og:site_name" content="Xgo Australia">
+<meta name="application-name" content="Xgo Games Hub">
 <meta property="og:description" content="Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits. Ask-first, permission-only on GitHub; only moelzy merges.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070d18">
 <style>
 *{box-sizing:border-box}
@@ -38,6 +42,15 @@ h2{font-size:18px;margin:18px 0 10px}
 .t-coastal{background:linear-gradient(135deg,#0369a1,#0ea5e9)}
 .t-marlin{background:linear-gradient(135deg,#065f46,#14b8a6)}
 .t-outback{background:linear-gradient(135deg,#92400e,#f59e0b)}
+.t-reef{background:linear-gradient(135deg,#155e75,#22d3ee)}
+.t-harbour{background:linear-gradient(135deg,#1e3a8a,#f59e0b)}
+.t-cardduel{background:linear-gradient(135deg,#7c2d12,#dc2626)}
+.t-starlight{background:linear-gradient(135deg,#1e1b4b,#6d28d9)}
+.t-chess{background:linear-gradient(135deg,#451a03,#b45309)}
+.t-human-chess{background:linear-gradient(135deg,#312e81,#7c3aed)}
+.t-solitaire{background:linear-gradient(135deg,#14532d,#16a34a)}
+.t-casino{background:linear-gradient(135deg,#500724,#db2777)}
+.t-word{background:linear-gradient(135deg,#164e63,#0891b2)}
 .card h3{margin:0;font-size:17px}
 .genre{font-size:12px;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .card p{margin:0;color:#cbd5e1;font-size:14px;line-height:1.45}
@@ -58,6 +71,49 @@ nav:not(.xgo-spec-rail){position:fixed;left:0;right:0;bottom:0;display:flex;back
 nav:not(.xgo-spec-rail) button{flex:1;padding:12px 4px;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer}
 nav:not(.xgo-spec-rail) button.active{color:var(--accent);font-weight:700}
 .view{display:none}.view.active{display:block}
+
+/* Xgo phone tap: no double-tap-zoom delay on controls; pinch zoom still works */
+button,a,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
+input,select,textarea,progress,meter{accent-color:#38bdf8;caret-color:#38bdf8}
+/* Xgo phone scroll: no pull-to-refresh reload losing game/form state; no grey tap flash */
+html,body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+
+::selection{background:#f5c542;color:#111827}
+@media (prefers-contrast:more){a{text-decoration:underline}:focus-visible{outline:3px solid currentColor;outline-offset:2px}}
+
+/* xgo colour-scheme standard (31 Dec 2026): native controls (date pickers, select menus, check boxes, scrollbars) match this page's declared dark scheme instead of rendering bright on a dark screen; older browsers ignore it */
+:root{color-scheme:dark}
+
+/* xgo print page-break standard (31 Dec 2026): printed plans keep cards, checklist items, table rows and pictures whole, headings stay with their text, and no single line is stranded at a page edge; deliberate print styles still win, older browsers ignore it */
+@media print{:where(figure,tr,li,fieldset,details,.card){break-inside:avoid}:where(h1,h2,h3,h4,h5,h6){break-after:avoid}:where(p,li){orphans:3;widows:3}thead{display:table-header-group}}
+
+/* xgo scrollbar-gutter standard (31 Dec 2026): reserve the scrollbar gutter so content does not jump sideways when a page grows past one screen; deliberate styles still win, older browsers ignore it */
+:where(html){scrollbar-gutter:stable}
+
+/* xgo link underline standard (31 Dec 2026): lift link underlines clear of descenders (g, y, p) and skip ink where the line would cross letterforms; deliberate link styles still win, older browsers ignore it */
+:where(a){text-underline-offset:.18em;text-decoration-thickness:from-font;text-decoration-skip-ink:auto}
+
+/* xgo range slider height standard (31 Dec 2026): sliders get a full 44px drag height like every other control; native thumb, track and accent colour stay, deliberate slider heights still win */
+:where(input[type="range"]){height:44px;box-sizing:border-box}
+
+/* xgo checkbox radio size standard (31 Dec 2026): checkboxes and radio dots get a clear 22px size so they are easy to see and tap on a phone; native accent colour stays, deliberate package sizes still win */
+:where(input[type="checkbox"],input[type="radio"]){width:22px;height:22px;flex:none}
+
+/* xgo media fit standard (31 Dec 2026): pictures, diagrams, videos and embedded frames never grow wider than their container on a phone, and pictures/videos keep their shape; deliberate package sizes still win */
+:where(img,svg,video,iframe){max-width:100%}
+:where(img,video){height:auto}
+
+/* xgo figure margin standard (31 Dec 2026): pictures and diagrams use the full card width on a phone instead of the browser default 40px side margins; a package's own figure margin still wins */
+:where(figure){box-sizing:border-box;max-width:100%;margin-inline:0}
+
+/* xgo scroll-padding standard (31 Dec 2026): section links and keyboard focus land clear of the fixed navigation bars instead of underneath them */
+html{scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+
+/* xgo hidden panel standard (31 Dec 2026): a panel marked hidden stays hidden even when its class sets a display layout */
+[hidden]{display:none!important}
+
+/* xgo field focus standard (1 Jan 2027) */
+label:has(+input:focus),label:has(+select:focus),label:has(+textarea:focus),label:focus-within{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
 </style>
 
 <style id="xgo-spec-style">
@@ -71,8 +127,8 @@ pre,table{max-width:100%}
 pre{overflow-x:auto}
 .xgo-spec-rail{position:fixed;left:0;right:auto;top:0;bottom:0;width:56px;flex-wrap:nowrap;border-top:0;background:#070b12;border-right:1px solid #1e3a2f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;z-index:35;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .xgo-spec-rail button{width:46px;min-height:52px;flex:0 0 auto;background:#0d1520;color:#cfe8d8;border:1px solid #234632;border-radius:12px;cursor:pointer;font:inherit;font-size:18px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px}
-.xgo-spec-rail button small{font-size:8px;letter-spacing:.03em;color:#9fb8aa}
-.xgo-spec-rail button:hover,.xgo-spec-rail button:focus-visible{border-color:#5dff9a;outline:none}
+.xgo-spec-rail button small{font-size:10px;letter-spacing:.03em;color:#9fb8aa;overflow-wrap:anywhere;word-break:break-word;line-height:1.15}
+.xgo-spec-rail button:hover,.xgo-spec-rail button:focus-visible{border-color:#5dff9a}.xgo-spec-rail button:focus-visible{outline:3px solid #facc15;outline-offset:2px}
 .xgo-spec-rail button.on{background:#14532d;border-color:#5dff9a;color:#fff}
 .xgo-spec-rail button.on small{color:#d7ffe0}
 body>nav:not(.xgo-spec-rail){left:56px!important}
@@ -81,24 +137,168 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
 .xgo-spec-limits strong{color:#5dff9a}
 .xgo-spec-limits p{margin:4px 0}
 [id]{scroll-margin-top:12px}
-@media print{.xgo-spec-rail{display:none!important}body{padding-left:0!important}body>nav:not(.xgo-spec-rail){left:0!important}}
+@media print{.xgo-spec-rail{display:none!important}body{padding-left:0!important}body>nav:not(.xgo-spec-rail){left:0!important}}/* xgo-print-readable: dark page prints black on white */@media print{body{background:#fff!important;color:#000!important}body *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important;text-shadow:none!important}}
 </style>
 <style data-xgo-a11y="v1">/* Xgo accessibility v1: visible keyboard focus + reduced motion + no-JS notice */
 :focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
 .xgo-noscript{display:block;max-width:720px;margin:16px auto;padding:14px 18px;border:2px solid #facc15;border-radius:12px;background:#111827;color:#f9fafb;font:16px/1.5 Arial,Helvetica,sans-serif}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-<style>.xgo-skip{position:absolute;left:-9999px;top:0;background:#070d18;color:#fff;padding:10px 16px;z-index:9999;border-radius:0 0 8px 0}.xgo-skip:focus{left:0;outline:3px solid #38bdf8;outline-offset:2px}</style>
+<style>.xgo-skip{position:absolute;left:-9999px;top:0;background:#070d18;color:#fff;padding:10px 16px;z-index:9999;border-radius:0 0 8px 0}.xgo-skip:focus{left:0;outline:3px solid #38bdf8;outline-offset:2px}
+/* Xgo accessibility v1000.0: stop phone browsers inflating text, and keep controls visible in forced-colours (Windows high contrast) mode */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (forced-colors:active){
+*{box-shadow:none!important;text-shadow:none!important}
+button,input,select,textarea{border:1px solid ButtonText}
+a,button,input,select,textarea,summary{forced-color-adjust:auto}
+:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}
+}
+</style>
 <meta name="author" content="Xgo">
 <meta name="robots" content="index,follow">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Xgo Games">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="format-detection" content="telephone=no">
-<meta property="og:locale" content="en_AU"><meta name="twitter:title" content="Xgo Games Hub v1000.0"><meta name="twitter:description" content="Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits. Ask-first, permission-only on GitHub; only moelzy merges."><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:locale" content="en_AU"><meta property="og:image" content="hero.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta property="og:image:alt" content="AI-generated realistic cover picture for Xgo Games Hub — not a photograph"><meta name="twitter:title" content="Xgo Games Hub v1000.0"><meta name="twitter:description" content="Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits. Ask-first, permission-only on GitHub; only moelzy merges."><meta name="twitter:image" content="hero.jpg"><meta name="twitter:image:alt" content="AI-generated realistic cover picture for Xgo Games Hub — not a photograph"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>/* xgo-no-ios-zoom: fields under 16px make iPhone Safari auto-zoom on focus */@media (max-width:820px){input,select,textarea{font-size:16px!important}}
+/* xgo field-font standard (31 Dec 2026): text fields at least 16px so iOS Safari does not auto-zoom on focus */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),select:not([hidden]),textarea:not([hidden]){font-size:max(16px,1em)}
+
+/* xgo control tap-selection standard (31 Dec 2026): repeated or long taps on controls must not select the label or pop the phone long-press callout; links, labels and fields stay selectable for copying */
+button,summary,[role="button"]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* xgo control font standard (31 Dec 2026): controls use the page font instead of the browser default UI font; zero specificity so deliberate control fonts still win, and font-size/weight are untouched */
+:where(button,input,select,textarea){font-family:inherit}
+
+/* xgo disabled control standard (31 Dec 2026): a disabled control looks disabled — dimmed, not-allowed cursor; low specificity so a deliberate package disabled style (.btn:disabled etc.) still wins, but it beats the generic button cursor:pointer */
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+
+/* xgo interactive cursor standard (31 Dec 2026): dropdowns, tick boxes, sliders, file/colour pickers, summaries and their labels show a pointer like buttons do; zero specificity so a deliberate package cursor style still wins and the disabled-control rule still shows not-allowed */
+:where(select,summary,label[for],input[type=checkbox],input[type=radio],input[type=range],input[type=file],input[type=color]){cursor:pointer}
+
+/* xgo tabular numbers standard (31 Dec 2026): digits keep a steady width so timers, scores, counts and prices do not jitter sideways as values change; appended last so it also covers pages whose body font shorthand would reset it, while a deliberate package number style still wins */
+body,input,select,textarea,button{font-variant-numeric:tabular-nums}
+
+/* xgo heading wrap standard (31 Dec 2026): headings balance their lines instead of leaving one orphan word, and paragraphs/list items avoid a short ragged last line; appended last, a deliberate package wrap style still wins, and older browsers ignore it */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* xgo print colour standard (31 Dec 2026): printed plans keep their badge, highlight and check-box colours instead of the browser dropping them; page backgrounds stay white per the print rules above, older browsers ignore it */
+@media print{.badge,mark,kbd,input[type=checkbox],input[type=radio]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* xgo invalid field standard (1 Jan 2027): wrongly filled fields get a red outline after interaction */
+:is(input,select,textarea):user-invalid,:is(input,select,textarea)[aria-invalid="true"]{outline:3px solid #ef4444;outline-offset:1px}
+
+/* xgo hyphenation standard (1 Jan 2027): long words hyphenate properly in narrow phone columns instead of breaking mid-word with no hyphen */
+p,li,dd,dt,figcaption,blockquote,summary,label{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+h1,h2,h3{overflow-wrap:anywhere}
+
+/* xgo responsive image standard (1 Jan 2027): pictures and video fit their card, keep their aspect ratio and sit without a baseline gap underneath */
+:where(img,video){max-width:100%;height:auto;vertical-align:middle}
+
+/* xgo readable text standard (1 Jan 2027): fine print keeps a readable 12px floor instead of shrinking inside small footer text, and a long dropdown choice ends with an ellipsis instead of clipping hard at the field edge */
+:where(small){font-size:max(.85em,12px)}
+:where(select){text-overflow:ellipsis}
+
+/* xgo picture drag standard (1 Jan 2027): pictures behave like app pictures -- a long press does not pop the phone save/share callout, dragging does not start a ghost image, and pictures do not take a selection highlight; links, labels and fields stay selectable */
+:where(img){-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* xgo code tab-size standard (1 Jan 2027): a tab in code, plan output or a typed note renders two spaces wide instead of the browser default eight, so indented lines stay readable on a phone instead of scrolling sideways */
+:where(pre,code,textarea){-moz-tab-size:2;tab-size:2}
+
+/* xgo autofill field standard (1 Jan 2027): a browser-filled field keeps the package field colours and font size instead of the browser pale autofill paint, so filled text stays readable in the dark theme */
+:where(input:-webkit-autofill,select:-webkit-autofill,textarea:-webkit-autofill){-webkit-text-fill-color:currentColor;caret-color:currentColor;font-size:inherit;transition:background-color 9999s ease-in-out 0s}
+:where(input:autofill,select:autofill,textarea:autofill){-webkit-text-fill-color:currentColor;caret-color:currentColor;font-size:inherit;transition:background-color 9999s ease-in-out 0s}
+
+/* xgo native field button standard (1 Jan 2027): the browser own search clear cross, number step arrows and date/time picker icon are clearer, larger tap targets instead of small faint defaults on dark fields; the cross is drawn with CSS gradients, no image or external URL */
+:where([type=search])::-webkit-search-cancel-button{-webkit-appearance:none;width:1.1em;height:1.1em;cursor:pointer;opacity:.85;background:linear-gradient(45deg,transparent 44%,#94a3b8 44% 56%,transparent 56%)center/72% 72% no-repeat,linear-gradient(-45deg,transparent 44%,#94a3b8 44% 56%,transparent 56%)center/72% 72% no-repeat}
+:where([type=number])::-webkit-inner-spin-button,:where([type=number])::-webkit-outer-spin-button{opacity:.65;cursor:pointer}
+:where([type=date],[type=time],[type=datetime-local])::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
+
+/* xgo typography marker standard (1 Jan 2027): body text uses proper kerning, optical sizing, legibility rendering and antialiased smoothing, and list bullets/numbers carry the catalogue accent so lists scan easily */
+:where(body){font-kerning:normal;font-optical-sizing:auto;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:where(li)::marker{color:#38bdf8}
+
+/* xgo placeholder readability standard (31 Dec 2026): field hint text uses the field text colour at reduced opacity, so examples stay readable on phone screens instead of browser-default grey */
+input::placeholder,textarea::placeholder{color:inherit;opacity:.68}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Xgo Games Hub", "description": "Xgo Games Hub v1000.0 by Xgo (Australia) — original, realistic and professional with honest demo/starter limits. Ask-first, permission-only on GitHub; only moelzy merges.", "inLanguage": "en-AU", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "author": {"@type": "Organization", "name": "Xgo Australia"}, "softwareVersion": "1000.0"}</script>
 </head>
 <body id="top">
+<!-- xgo front screen standard (2 Jan 2027): Ned Kelly-style front screen, separate Options/Settings/How to Play pages, no left rail, full-screen phone -->
+<style id="xgo-front-style">
+html,body{overflow-x:hidden!important;max-width:100vw}
+body{padding-left:0!important;margin-left:0!important;min-height:100dvh}
+nav.rail,.rail,.xgo-spec-rail,[class*="spec-rail"]{display:none!important}
+main,#xgo-main{margin-left:auto!important;margin-right:auto!important;max-width:min(1100px,100vw)!important;box-sizing:border-box}
+img,canvas,video,table{max-width:100%}
+/* graphics detail upgrade: richer light, depth and sheen on boards/cards/pieces */
+main img,main canvas{filter:saturate(1.12) contrast(1.06);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);border-radius:14px}
+main button,main .card,main [class*="card"]{transition:transform .15s ease,box-shadow .15s ease}
+main button:active{transform:scale(.97)}
+body.xgo-large-text{font-size:118%}
+body.xgo-reduce-motion *,body.xgo-reduce-motion *::before,body.xgo-reduce-motion *::after{animation:none!important;transition:none!important}
+#xgo-front{position:fixed;inset:0;z-index:9999;height:100dvh;width:100vw;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05070f}
+#xgo-front .bg{position:absolute;inset:0;background:url("hero.jpg") center/cover no-repeat;filter:saturate(1.15) contrast(1.07)}
+#xgo-front .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,18,.28),rgba(3,6,18,.55) 45%,rgba(3,6,18,.94))}
+#xgo-front .wrap{position:relative;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));text-align:center}
+#xgo-front h1{font-size:clamp(30px,9vw,58px);line-height:1.02;margin:0 0 6px;text-shadow:0 4px 24px #000;letter-spacing:.5px}
+#xgo-front .sub{margin:0 0 16px;font-size:clamp(14px,4vw,19px);opacity:.94;text-shadow:0 2px 10px #000}
+#xgo-front .menu{display:flex;flex-direction:column;gap:9px;width:min(340px,92vw)}
+#xgo-front button{appearance:none;border:1px solid rgba(255,255,255,.45);background:rgba(8,14,34,.78);backdrop-filter:blur(8px);color:#fff;border-radius:13px;padding:11px 16px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#xgo-front button.primary{background:linear-gradient(180deg,#f6c453,#d98a1f);color:#1a1000;border-color:#ffe2a0;font-size:18px;padding:13px 16px}
+#xgo-front button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+#xgo-front .page{display:none;width:min(560px,94%);max-height:82dvh;overflow-y:auto;text-align:left;background:rgba(6,10,26,.88);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:16px 18px;box-sizing:border-box;backdrop-filter:blur(10px)}
+#xgo-front .page.on{display:block}
+#xgo-front .page h2{margin:0 0 10px;font-size:22px} #xgo-front .page li{margin:7px 0;line-height:1.45;font-size:15px}
+#xgo-front .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+#xgo-front .row button{padding:7px 14px;font-size:14px;min-width:76px}
+#xgo-front .note{font-size:12px;opacity:.85;margin-top:12px}
+#xgo-front[hidden]{display:none!important}
+@media (orientation:landscape) and (max-height:500px){#xgo-front .wrap{justify-content:center;padding-top:10px;padding-bottom:10px}#xgo-front h1{font-size:34px}#xgo-front .sub{margin-bottom:9px}#xgo-front .menu{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(760px,96vw)}#xgo-front .menu button{flex:1 1 150px;padding:9px 10px}#xgo-front .page{max-height:88dvh}}
+</style>
+<div id="xgo-front" role="dialog" aria-modal="true" aria-label="Xgo Games Hub front screen">
+<div class="bg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<div id="xgo-front-menu">
+<h1>Xgo Games Hub</h1><p class="sub">All your Xgo games in one place</p>
+<div class="menu" role="group" aria-label="Main menu">
+<button type="button" class="primary" data-xgo="play">▶ Start Play</button>
+<button type="button" data-xgo="options">Options</button>
+<button type="button" data-xgo="settings">Settings</button>
+<button type="button" data-xgo="how">How to Play</button>
+</div><p class="note">Original Xgo artwork (AI-generated illustration, not a photograph) · v1000.0</p></div>
+<section class="page" id="xgo-page-options" aria-label="Options"><h2>Options</h2><ul><li>Favourites are saved on this device only.</li><li>Use Options to choose sound and motion for the hub.</li></ul>
+<div class="row"><span>Sound</span><button type="button" data-xgo-set="sound">Off</button></div>
+<div class="row"><span>Full screen</span><button type="button" data-xgo="fullscreen">Open</button></div>
+<p><button type="button" data-xgo="back">← Back</button></p></section>
+<section class="page" id="xgo-page-settings" aria-label="Settings"><h2>Settings</h2>
+<div class="row"><span>Large text</span><button type="button" data-xgo-set="large">Off</button></div>
+<div class="row"><span>Reduce motion</span><button type="button" data-xgo-set="motion">Off</button></div>
+<div class="row"><span>Sound</span><button type="button" data-xgo-set="sound">Off</button></div>
+<p class="note">Settings save on this device only. No account, no tracking.</p>
+<p><button type="button" data-xgo="back">← Back</button></p></section>
+<section class="page" id="xgo-page-how" aria-label="How to Play"><h2>How to Play</h2><ul><li>Pick a game card and tap Play — each game opens as its own original Xgo package.</li><li>Tap the star on a card to save it under Favourites on this device.</li><li>Coins in the games are in-game only: no real money, no store, no gambling, no ads.</li></ul>
+<p><button type="button" class="primary" data-xgo="play">▶ Start Play</button> <button type="button" data-xgo="back">← Back</button></p></section>
+</div></div>
+<script>
+(function(){var F=document.getElementById('xgo-front'),K='xgo-front-xgo-games-hub',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function apply(){document.body.classList.toggle('xgo-large-text',!!S.large);document.body.classList.toggle('xgo-reduce-motion',!!S.motion);
+document.querySelectorAll('[data-xgo-set]').forEach(function(b){b.textContent=S[b.dataset.xgoSet]?'On':'Off';b.setAttribute('aria-pressed',!!S[b.dataset.xgoSet])})}
+function show(id){document.getElementById('xgo-front-menu').style.display=id?'none':'';['options','settings','how'].forEach(function(n){document.getElementById('xgo-page-'+n).classList.toggle('on',n===id)});
+var t=id?document.querySelector('#xgo-page-'+id+' button'):document.querySelector('[data-xgo="play"]');if(t)t.focus()}
+F.addEventListener('click',function(e){var s=e.target.closest('[data-xgo-set]');if(s){S[s.dataset.xgoSet]=!S[s.dataset.xgoSet];save();apply();return}
+var b=e.target.closest('[data-xgo]');if(!b)return;var a=b.dataset.xgo;
+if(a==='play'){F.hidden=true;document.body.style.overflow='';window.scrollTo(0,0);var m=document.getElementById('xgo-main')||document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}}
+else if(a==='back')show(null);else if(a==='fullscreen'){var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(function(){})}
+else show(a)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!F.hidden)show(null)});
+document.body.style.overflow='hidden';apply();})();
+</script>
+
 <a class="xgo-skip" href="#xgo-main">Skip to main content</a>
 
 <noscript><p class="xgo-noscript"><strong>JavaScript is off.</strong> This original Xgo package is an honest demo/starter and needs JavaScript for its interactive tools. Turn JavaScript on to use it, or read the README in the package for what it does and its limits. Nothing here needs your password, and no real money moves inside the demo.</p></noscript>
@@ -114,7 +314,7 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
   <p>All of Joel&rsquo;s games in one place. Pick a game, tap Play, and go.</p>
 <section id="xgo-subscribe" aria-label="Subscribe with Stripe or PayPal" style="max-width:960px;margin:14px auto;padding:14px 16px;border:1px solid rgba(255,201,71,.55);border-radius:16px;background:rgba(10,22,40,.88);color:#eef6ff;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<a href="https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00" target="_blank" rel="noopener noreferrer" data-xgo-payment-provider="stripe" title="Subscribe safely on Stripe — A$20/month" style="flex:1 1 220px;max-width:360px;padding:13px 16px;border:0;border-radius:12px;background:#635bff;color:#fff;font-weight:800;cursor:pointer;opacity:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;box-sizing:border-box">💳 Subscribe with Stripe — A$20/month</a>
+<a href="https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00" target="_blank" rel="noopener noreferrer" data-xgo-payment-provider="stripe" title="Subscribe safely on Stripe — A$20/month" style="flex:1 1 220px;max-width:360px;padding:13px 16px;border:0;border-radius:12px;background:#635bff;color:#fff;font-weight:800;cursor:pointer;opacity:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;box-sizing:border-box" aria-label="💳 Subscribe with Stripe — A$20/month (opens in a new tab)">💳 Subscribe with Stripe — A$20/month</a>
 <button type="button" disabled aria-disabled="true" data-xgo-payment-provider="paypal" title="PayPal subscription checkout is being set up" style="flex:1 1 220px;max-width:360px;padding:13px 16px;border:0;border-radius:12px;background:#ffc439;color:#111;font-weight:800;cursor:not-allowed;opacity:.75">🅿️ Subscribe with PayPal — A$20/month</button>
 </div>
 <p style="margin:10px 0 0;font-size:13px;line-height:1.45;color:#cfe3ff">Subscription only — software package + app included in the A$20/month subscription. Stripe checkout is live — tap Subscribe with Stripe to pay safely on Stripe. PayPal checkout is still being set up, so that button is not live yet and takes no payment. Pay only on Stripe checkout (or PayPal once live) — never by bank transfer, gift card or code — and cancel any time with Stripe or PayPal. No card details are entered in this app.</p>
@@ -122,8 +322,8 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
 </header>
 
 <div class="stats">
-  <div class="stat"><b id="statGames">4</b><span>Games</span></div>
-  <div class="stat"><b id="statLevels">30</b><span>Levels / missions</span></div>
+  <div class="stat"><b id="statGames">13</b><span>Games</span></div>
+  <div class="stat"><b id="statLevels">30+</b><span>Levels / missions</span></div>
   <div class="stat"><b id="statFavs">0</b><span>Favourites</span></div>
 </div>
 
@@ -131,17 +331,22 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
   <section id="view-home" class="view active">
     <h2>Games</h2>
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search games…" aria-label="Search games" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Search games…" aria-label="Search games" autocomplete="off" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false">
     </div>
     <div class="controls" id="genreChips" role="group" aria-label="Filter by genre">
-      <button type="button" class="chip active" data-genre="all">All</button>
-      <button type="button" class="chip" data-genre="Action">Action</button>
-      <button type="button" class="chip" data-genre="Adventure">Adventure</button>
-      <button type="button" class="chip" data-genre="Racing">Racing</button>
-      <button type="button" class="chip" data-genre="Rescue">Rescue</button>
+      <button type="button" class="chip active" data-genre="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-genre="Action" aria-pressed="false">Action</button>
+      <button type="button" class="chip" data-genre="Adventure" aria-pressed="false">Adventure</button>
+      <button type="button" class="chip" data-genre="Racing" aria-pressed="false">Racing</button>
+      <button type="button" class="chip" data-genre="Rescue" aria-pressed="false">Rescue</button>
+      <button type="button" class="chip" data-genre="Arcade" aria-pressed="false">Arcade</button>
+      <button type="button" class="chip" data-genre="Board" aria-pressed="false">Board</button>
+      <button type="button" class="chip" data-genre="Card" aria-pressed="false">Card</button>
+      <button type="button" class="chip" data-genre="Casino" aria-pressed="false">Casino</button>
+      <button type="button" class="chip" data-genre="Word" aria-pressed="false">Word</button>
     </div>
     <div class="grid" id="gameGrid"></div>
-    <p class="empty" id="emptyMsg" hidden>No games match your search. Try a different word or genre.</p>
+    <p class="empty" id="emptyMsg" hidden aria-live="polite" aria-atomic="true">No games match your search. Try a different word or genre.</p>
 
     <h2>Coming soon</h2>
     <div id="comingList"></div>
@@ -156,13 +361,13 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
   <section id="view-about" class="view">
     <h2>About</h2>
     <p class="about">Xgo Games Hub is a single front door for all of Joel&rsquo;s original games. Every game is original work &mdash; no copied characters, logos or code. Coins in the games are in-game only: no real money, no store, no gambling, no ads.</p>
-    <p class="about">Games open from the files already on this device. If a Play link does not open, check the game file is still in its folder.</p>
-    <p class="about">Versions: Ned Kelly v100.0 &middot; Coastal Legends v1.0 &middot; Marlin Cay Rescue v1.0.0 &middot; Outback Dash v101.0</p>
+    <p class="about">Ned Kelly Play opens the live web game (needs internet). The other games open from the files already on this device; if one of those Play links does not open, check the game file is still in its folder.</p>
+    <p class="about">Versions: Ned Kelly v1000.0 &middot; Coastal Legends v1000.0 &middot; Marlin Cay Rescue v1.1.0 &middot; Outback Dash v1000.0 &middot; Reef Arcade Runner v1000.0 &middot; Harbour Board Quest v1000.0 &middot; Outback Card Duel v1000.0 &middot; Starlight Siege v1000.0 &middot; Chess 3D v1000.0 &middot; 4D Human Chess v1000.0 &middot; Solitaire v1000.0 &middot; Casino Game v1000.0 (play-money demo only) &middot; Word Games v1000.0. Reef Arcade Runner, Harbour Board Quest and Outback Card Duel are planned for Google Play at A$3 each — not live there yet, so there is no store link. Starlight Siege is on the Games A$4/month Stripe subscription on its own page.</p>
   </section>
 </main>
 
 <nav aria-label="Main navigation">
-  <button type="button" id="navHome" class="active" data-view="view-home">Home</button>
+  <button type="button" id="navHome" class="active" aria-current="page" data-view="view-home">Home</button>
   <button type="button" id="navGames" data-view="view-home">Games</button>
   <button type="button" id="navFavs" data-view="view-favs">Favourites</button>
   <button type="button" id="navAbout" data-view="view-about">About</button>
@@ -171,25 +376,70 @@ body>nav:not(.xgo-spec-rail){left:56px!important}
 <script>
 var GAMES = [
   {id:"ned-kelly", title:"Ned Kelly: Future Killer", genre:"Action", tile:"N", tileClass:"t-ned",
-   desc:"Original third-person outback action game. Ned in his iron helmet takes on robot enemies, missions and driving, GTA 3-style wanted stars included.",
-   levels:"Missions + driving, wanted stars", controls:"Touch thumbstick + FIRE / AIM / Menu wheel, or keyboard",
-   version:"v100.0", href:"../../ai-products-for-sale/fps-game-engine/fps-game.html",
-   details:"2K graphics option, AI v2.0, aim assist in Settings, health / gun / ammo pickups. In-game coins only."},
+   desc:"Original outback action game, live on the web now. Ned in his iron armour explores Outback Town, the Beach and the Bush/Forest, with enterable buildings, an old-country pub, a ute to drive and Outback Ranger police.",
+   levels:"3 maps: Outback Town, Beach, Bush/Forest", controls:"Touch controls with Jump / Crouch / Dash, or keyboard; switch 1st / 3rd person in game",
+   version:"v1000.0", href:"https://xgo-australia.github.io/ned-kelly/",
+   details:"Play opens the live web game. Google Play A$3 — not live on Play yet, so there is no store link. Original art and sounds; no real money or prizes."},
   {id:"coastal-legends", title:"Coastal Legends", genre:"Adventure", tile:"C", tileClass:"t-coastal",
    desc:"Original coastal-city game in the GTA style, with our own hero Cole Mercer. Beach, Ocean Drive, downtown, harbour, casinos and more.",
    levels:"10 missions, in order", controls:"Touch thumbstick + face buttons, or WASD / Space / E / R",
-   version:"v1.0", href:"../../ai-products-for-sale/coastal-legends/game.html",
+   version:"v1000.0", href:"../../ai-products-for-sale/coastal-legends/game.html",
    details:"HUD with minimap, health / armour, ammo, money and wanted stars 1–5. Drive, shoot, police chases. In-game coins only."},
   {id:"marlin-cay", title:"Marlin Cay Rescue", genre:"Rescue", tile:"M", tileClass:"t-marlin",
    desc:"Play Tilly Banks, volunteer ranger of Marlin Cay. After Cyclone Brolga cuts the radio, collect supply crates, rescue stranded walkers and relight the lighthouse.",
    levels:"6 levels", controls:"Touch thumbstick + FLARE button, or WASD / arrows + Space",
-   version:"v1.0.0", href:"../../ai-products-for-sale/indie-game-studio/game.html",
+   version:"v1.1.0", href:"../../ai-products-for-sale/indie-game-studio/game.html",
    details:"3 lives, HP 100, power-ups, storm gusts on later levels. In-game shells only — no real money."},
   {id:"outback-dash", title:"Outback Dash", genre:"Racing", tile:"O", tileClass:"t-outback",
    desc:"Fast outback runner. Dash across the desert, jump obstacles, grab crypto coins and power-ups, chase the leaderboard.",
    levels:"Endless levels, combos up to x5", controls:"Touch / tap to jump, or keyboard",
-   version:"v101.0", href:"../xgo-outback-dash/index.html",
-   details:"Crypto coins in-game only (BTC, MORPHO, ETH, SOL), double jump, daily challenges. In-game coins only."}
+   version:"v1000.0", href:"../xgo-outback-dash/index.html",
+   details:"Crypto coins in-game only (BTC, MORPHO, ETH, SOL), double jump, daily challenges. In-game coins only."},
+  {id:"reef-arcade-runner", title:"Xgo Reef Arcade Runner", genre:"Arcade", tile:"R", tileClass:"t-reef",
+   desc:"Steer the reef boat, collect golden pearls, and avoid jellyfish and rocks. Original arcade game, new 30 Dec 2026.",
+   levels:"Levels with score, lives and a local high score", controls:"Touch drag or on-screen buttons, or arrow keys / WASD; Space pauses",
+   version:"v1000.0", href:"../xgo-reef-arcade-runner/index.html",
+   details:"Simulated browser game: no real multiplayer, prizes or real-money play. Google Play A$3 planned — not live yet."},
+  {id:"harbour-board-quest", title:"Xgo Harbour Board Quest", genre:"Board", tile:"H", tileClass:"t-harbour",
+   desc:"Sail a 40-space harbour loop, roll the dice, collect cargo coins and draw harbour cards against the Harbour Master. Original board game, new 30 Dec 2026.",
+   levels:"40-space loop, first to 250 cargo coins", controls:"Tap / click to roll and play harbour cards",
+   version:"v1000.0", href:"../xgo-harbour-board-quest/index.html",
+   details:"1 player vs a simulated computer opponent; cargo coins are pretend points — no real money, gambling or prizes. Google Play A$3 planned — not live yet."},
+  {id:"outback-card-duel", title:"Xgo Outback Card Duel", genre:"Card", tile:"D", tileClass:"t-cardduel",
+   desc:"Original card duel with Sun, River, Star and Leaf suits. Higher card wins the round, Star is wild, first to 10 points wins. New 30 Dec 2026.",
+   levels:"Rounds to 10 points, 52-card deck reshuffles", controls:"Tap a card to play it; Draw swaps one card per round",
+   version:"v1000.0", href:"../xgo-outback-card-duel/index.html",
+   details:"You vs a simulated computer on this device only. No gambling, real money or prizes — points only. Google Play A$3 planned — not live yet."},
+  {id:"starlight-siege", title:"Xgo Starlight Siege", genre:"Arcade", tile:"S", tileClass:"t-starlight",
+   desc:"Save falling stars before they fade. Original 60-second arcade rounds with levels and a combo bonus. New 30 Dec 2026.",
+   levels:"60-second rounds, speed rises each level, 3 misses ends the round", controls:"Tap / click a falling star to save it; Pause button any time",
+   version:"v1000.0", href:"../xgo-starlight-siege/index.html",
+   details:"Points only — no gambling, real-money prizes or real multiplayer. Games A$4/month via Stripe on its own page."},
+  {id:"chess-3d", title:"Xgo Chess 3D", genre:"Board", tile:"\u265E", tileClass:"t-chess",
+   desc:"Polished wooden chessboard in perspective with carved-style pieces, camera presets, undo, hints, captured-piece trays and a move list.",
+   levels:"Full game vs on-device bot (Easy / Medium / Hard) or two players", controls:"Tap a piece, then tap its square; drag to swing the camera",
+   version:"v1000.0", href:"../xgo-chess-3d/index.html",
+   details:"10-minute clocks and pause with hidden board. Simulated opponent on this device only — no real online opponents."},
+  {id:"4d-human-chess", title:"Xgo 4D Human Chess", genre:"Board", tile:"4", tileClass:"t-human-chess",
+   desc:"Giant-board human chess across three stacked layers — Ground, Sky and Portal — with Time Portal jumps and a scrubbable timeline of past positions.",
+   levels:"Full game across 3 layers, 3 Time Portal tokens each", controls:"Tap a piece, then tap its square on any layer",
+   version:"v1000.0", href:"../xgo-4d-human-chess/index.html",
+   details:"Simulated pieces and opponent on this device only — no real people, online play or prizes."},
+  {id:"solitaire", title:"Xgo Solitaire", genre:"Card", tile:"A", tileClass:"t-solitaire",
+   desc:"Full Klondike solitaire on a green-felt table with original card faces, flip and move animations, and double-tap to send a card to its foundation.",
+   levels:"Klondike deals with score, timer, undo and hints", controls:"Tap-then-tap or drag and drop; double-tap for foundation",
+   version:"v1000.0", href:"../xgo-solitaire/index.html",
+   details:"Points only — no gambling, real money or prizes. Best score stays on this device."},
+  {id:"casino-game", title:"Xgo Casino Game", genre:"Casino", tile:"\u2660", tileClass:"t-casino",
+   desc:"Slots, roulette and blackjack with free play chips only, a simulated lobby, odds education and responsible-play tools.",
+   levels:"Play-money tables with pretend chip stacks", controls:"Tap to bet pretend chips and play each table",
+   version:"v1000.0", href:"../xgo-casino-game/index.html",
+   details:"Play-money demo only: no deposits, cash-out, prizes, real gambling or real multiplayer. Simulated seats only."},
+  {id:"word-games", title:"Xgo Word Games", genre:"Word", tile:"W", tileClass:"t-word",
+   desc:"Three original word games over a built-in word bank: anagram scramble with hints, word guess, and a vocabulary quiz.",
+   levels:"Points, streak and best streak saved on-device", controls:"Tap letters and answers; hints when stuck",
+   version:"v1000.0", href:"../xgo-word-games/index.html",
+   details:"Built-in word bank on this device only — no accounts, online opponents or prizes."}
 ];
 var COMING = [
   {title:"Xgo Space Salvage", desc:"Salvage drifting wrecks, dodge asteroids and bring the cargo home. Planned."},
@@ -198,7 +448,8 @@ var COMING = [
 ];
 var FAV_KEY = "xgo-games-hub-favs";
 var favs = [];
-try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { favs = []; }
+try { favs = (function(v){return Array.isArray(v)?v.filter(function(x){return x!==null&&x!==undefined}):[]})(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) { favs = []; }
+favs = favs.filter(function (id, i) { return GAMES.some(function (g) { return g.id === id; }) && favs.indexOf(id) === i; });
 var activeGenre = "all";
 
 function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} }
@@ -217,11 +468,11 @@ function cardHTML(g) {
     '<div class="meta"><b>Levels:</b> ' + g.levels + '<br><b>Controls:</b> ' + g.controls + '</div>' +
     '<div class="details">' + g.details + '</div>' +
     '<div class="row"><a class="play" href="' + g.href + '">Play</a>' +
-    '<button type=button class="fav' + (fav ? ' on' : '') + '" data-fav="' + g.id + '" aria-label="Favourite ' + g.title + '">' + (fav ? '★' : '☆') + '</button></div>' +
+    '<button type=button class="fav' + (fav ? ' on' : '') + '" data-fav="' + g.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="Favourite ' + g.title + '">' + (fav ? '★' : '☆') + '</button></div>' +
     '</article>';
 }
 function render() {
-  var q = (document.getElementById("searchInput").value || "").toLowerCase();
+  var q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
   var grid = document.getElementById("gameGrid");
   var shown = GAMES.filter(function (g) {
     var genreOk = activeGenre === "all" || g.genre === activeGenre;
@@ -242,14 +493,14 @@ function render() {
 }
 function showView(id) {
   document.querySelectorAll(".view").forEach(function (v) { v.classList.toggle("active", v.id === id); });
-  document.querySelectorAll("nav:not(.xgo-spec-rail) button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-view") === id); });
+  document.querySelectorAll("nav:not(.xgo-spec-rail) button").forEach(function (b) { var on = b.getAttribute("data-view") === id; b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
 }
 document.getElementById("searchInput").addEventListener("input", render);
 document.getElementById("genreChips").addEventListener("click", function (e) {
   var b = e.target.closest("[data-genre]");
   if (!b) return;
   activeGenre = b.getAttribute("data-genre");
-  document.querySelectorAll("#genreChips .chip").forEach(function (c) { c.classList.toggle("active", c === b); });
+  document.querySelectorAll("#genreChips .chip").forEach(function (c) { c.classList.toggle("active", c === b); c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
   render();
 });
 document.addEventListener("click", function (e) {
@@ -261,16 +512,17 @@ document.addEventListener("click", function (e) {
 render();
 window.__xgo = { GAMES: GAMES, COMING: COMING, toggleFav: toggleFav, isFav: isFav, showView: showView, render: render };
 </script>
-<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.<p><a href="#top">Back to top</a></p></footer>
+<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026–2027 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.<p><a href="#top">Back to top</a></p></footer>
 
 <script id="xgo-spec-rail-js">
 (function(){var rail=document.querySelector('.xgo-spec-rail');if(!rail)return;
 function go(btn){rail.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);if(b===btn)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
 var clickId=btn.getAttribute('data-click');if(clickId){var c=document.getElementById(clickId);if(c)try{c.click()}catch(e){}}
 var target=btn.getAttribute('data-target');
-if(!target){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}return}
-var el=document.getElementById(target);if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{el.scrollIntoView()}catch(_){}}}}
+if(!target){try{window.scrollTo({top:0,behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})}catch(e){try{window.scrollTo(0,0)}catch(_){}}return}
+var el=document.getElementById(target);if(el){try{el.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'start'})}catch(e){try{el.scrollIntoView()}catch(_){}}}}
 rail.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){go(b)})});})();
 </script>
+<script>/* xgo-offline-shell 1 Jan 2027: offline app shell (sw.js) so this package still opens with no reception after a first visit on the live HTTPS link; nothing typed is stored. */if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){var last=Date.now();document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||Date.now()-last<900000)return;last=Date.now();var u=reg.update&&reg.update();if(u&&u.catch)u.catch(function(){});});}).catch(function(){});});}</script>
 </body>
 </html>
